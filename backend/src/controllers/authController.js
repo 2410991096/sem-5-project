@@ -15,6 +15,10 @@ const generateToken = (userId) => {
  * Register a new user
  * POST /api/auth/register
  */
+
+
+
+
 export const register = asyncHandler(async (req, res) => {
   const { name, username, email, password } = req.body || {};
 
@@ -39,7 +43,11 @@ export const register = asyncHandler(async (req, res) => {
     throw new ApiError(409, 'Email already registered');
   }
 
+
+
+
   const salt = await bcrypt.genSalt(10);
+  //const salt = await bcrypt.genSalt(10);
   const passwordHash = await bcrypt.hash(password, salt);
 
   const user = await User.create({
